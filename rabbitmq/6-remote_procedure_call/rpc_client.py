@@ -3,7 +3,7 @@ import pika, uuid
 connection = pika.BlockingConnection(pika.ConnectionParameters(host='localhost'))
 channel = connection.channel()
 
-class FibonacciRpcCLient(object):
+class FibonacciRpcClient(object):
     def __init__(self):
         self.connection = pika.BlockingConnection(pika.ConnectionParameters(host='localhost'))
         self.channel = self.connection.channel()
@@ -44,7 +44,7 @@ class FibonacciRpcCLient(object):
         return int(self.response)
     
     
-fibonacci_rpc = FibonacciRpcCLient()
+fibonacci_rpc = FibonacciRpcClient()
 
 print(" [x] Requesting fib(30)")
 response = fibonacci_rpc.call(30)
